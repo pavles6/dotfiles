@@ -1,9 +1,9 @@
 [user]
-{{ if eq .chezmoi.os "darwin" }}
+{{- if eq .chezmoi.os "darwin" }}
 	email = psokic@bluecatnetworks.com
-{{ else }}
-  email = pavles6@protonmail.com
-{{ end }}
+{{- else }}
+	email = pavles6@protonmail.com
+{{- end }}
 	name = Pavle Sokic
 [http]
 	postBuffer = 524288000
@@ -14,3 +14,12 @@
 	untrackedCache = true
 [pull]
 	rebase = true
+{{- $gh := lookPath "gh" }}
+{{- if $gh }}
+[credential "https://github.com"]
+	helper =
+	helper = !{{ $gh }} auth git-credential
+[credential "https://gist.github.com"]
+	helper =
+	helper = !{{ $gh }} auth git-credential
+{{- end }}
